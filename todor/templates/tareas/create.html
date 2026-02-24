@@ -18,6 +18,22 @@
                     <label for="description" class="form-label">Descripción</label>
                     <textarea class="form-control" name="description" id="description" rows="3"></textarea>
                 </div>
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <label for="category" class="form-label">Categoría (Opcional)</label>
+                        <select class="form-select" name="category" id="category">
+                            <option value="">Sin categoría</option>
+                            <option value="Trabajo">Trabajo</option>
+                            <option value="Personal">Personal</option>
+                            <option value="Urgente">Urgente</option>
+                            <option value="Estudio">Estudio</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mt-3 mt-md-0">
+                        <label for="due_date" class="form-label">Fecha límite (Opcional)</label>
+                        <input type="date" class="form-control" name="due_date" id="due_date">
+                    </div>
+                </div>
                 <div class="d-grid gap-2">
                     <button type="submit" class="btn btn-primary">Guardar</button>
                     <a href="{{ url_for('tareas.index') }}" class="btn btn-secondary">Cancelar</a>

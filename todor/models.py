@@ -16,11 +16,17 @@ class Tarea(database.Model):
     title = database.Column(database.String(100), nullable = False)
     description = database.Column(database.Text)
     state = database.Column(database.Boolean, default=False)
-    def __init__(self, created_by, title, description):
+    due_date = database.Column(database.Date, nullable=True)
+    category = database.Column(database.String(50), nullable=True)
+    
+    def __init__(self, created_by, title, description, due_date=None, category=None):
         self.created_by = created_by
         self.title = title
         self.description = description
         self.state=False
+        self.due_date = due_date
+        self.category = category
+        
     def __repr__(self):
         return f"<title: {self.title}>"
     

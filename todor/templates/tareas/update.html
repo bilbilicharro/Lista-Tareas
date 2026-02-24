@@ -18,6 +18,28 @@
                     <textarea class="form-control" name="description" id="description"
                         rows="3">{{ request.form['description'] or tarea.description }}</textarea>
                 </div>
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <label for="category" class="form-label">Categoría (Opcional)</label>
+                        <select class="form-select" name="category" id="category">
+                            <option value="" {% if not tarea.category %}selected{% endif %}>Sin categoría</option>
+                            <option value="Trabajo" {% if tarea.category=='Trabajo' %}selected{% endif %}>Trabajo
+                            </option>
+                            <option value="Personal" {% if tarea.category=='Personal' %}selected{% endif %}>Personal
+                            </option>
+                            <option value="Urgente" {% if tarea.category=='Urgente' %}selected{% endif %}>Urgente
+                            </option>
+                            <option value="Estudio" {% if tarea.category=='Estudio' %}selected{% endif %}>Estudio
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mt-3 mt-md-0">
+                        <label for="due_date" class="form-label">Fecha límite (Opcional)</label>
+                        <input type="date" class="form-control" name="due_date" id="due_date"
+                            value="{{ tarea.due_date if tarea.due_date else '' }}">
+                    </div>
+                </div>
+
                 <div class="d-grid gap-2">
                     <button type="submit" class="btn btn-primary">Actualizar</button>
                     <a href="{{ url_for('tareas.index') }}" class="btn btn-secondary">Cancelar</a>

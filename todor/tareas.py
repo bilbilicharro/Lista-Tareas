@@ -3,6 +3,7 @@ from werkzeug.exceptions import abort
 from todor import database
 from .models import User, Tarea
 import functools
+from datetime import datetime
 
 bp = Blueprint('tareas', __name__, url_prefix="/tareas")
 
@@ -26,6 +27,16 @@ def create():
     if request.method == 'POST':
         title = request.form['title']
         description = request.form['description']
+        category = request.form.get('category')
+        due_date_str = request.form.get('due_date')
+        
+        due_date = None
+        if due_date_str:
+            try:
+                due_date = datetime.strptime(due_date_str, '%Y-%m-%d').date()
+            except ValueError:
+                pass
+
         error = None
 
         if not title:
@@ -34,7 +45,7 @@ def create():
         if error is not None:
             flash(error)
         else:
-            tarea = Tarea(g.user.id, title, description)
+            tarea = Tarea(g.user.id, title, description, due_date=due_date, category=category)
             database.session.add(tarea)
             database.session.commit()
             return redirect(url_for('tareas.index'))
@@ -55,6 +66,16 @@ def update(id):
     if request.method == 'POST':
         title = request.form['title']
         description = request.form['description']
+        category = request.form.get('category')
+        due_date_str = request.form.get('due_date')
+        
+        due_date = None
+        if due_date_str:
+            try:
+                due_date = datetime.strptime(due_date_str, '%Y-%m-%d').date()
+            except ValueError:
+                pass
+
         error = None
 
         if not title:
@@ -65,6 +86,8 @@ def update(id):
         else:
             tarea.title = title
             tarea.description = description
+            tarea.category = category
+            tarea.due_date = due_date
             database.session.commit()
             return redirect(url_for('tareas.index'))
 

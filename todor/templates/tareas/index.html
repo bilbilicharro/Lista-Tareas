@@ -2,47 +2,80 @@
 
 
 {% block content %}
-<section class="container-fluid">
-    <nav class="navbar">
-        <h1>{% block title %}Lista Tareas{% endblock %}</h1>
-        <a href="{{ url_for('tareas.create') }}" class="btn btn-success">Nuevo</a>
-    </nav>
-    <table class="table">
-        <thead>
-            <tr>
-                <th class="col">Tareas</th>
-                <th class="col">Estado</th>
-                <th class="col" colspan="2">Opciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for tarea in tareas %}
-            <tr>
-                <td>
-                    <h5>{{ tarea.title }}</h5>
-                    <p>{{ tarea.description }}</p>
-                </td>
-                <td>
-                    <a href="{{ url_for('tareas.update_estado', id=tarea.id) }}"
-                        class="btn btn-{{ 'success' if tarea.state else 'warning' }} btn-sm text-white">
-                        {{ 'Completado' if tarea.state else 'Incompleto' }}
-                    </a>
-                </td>
-                <td>
-                    <a href="{{ url_for('tareas.update', id=tarea.id) }}" class="btn btn-info btn-sm">Editar</a>
-                </td>
-                <td>
-                    <a href="{{ url_for('tareas.delete', id=tarea.id) }}" class="btn btn-danger btn-sm"
-                        onclick="return confirm('¿Estás seguro de que deseas eliminar esta tarea?');">Eliminar</a>
-                </td>
-            </tr>
-            {% else %}
-            <tr>
-                <td colspan="4" class="text-center">No hay tareas creadas aún.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+<section class="container-fluid max-w-7xl mx-auto px-4 mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="page-title mb-0">{% block title %}Tus Tareas{% endblock %}</h1>
+        <a href="{{ url_for('tareas.create') }}" class="btn btn-primary d-flex align-items-center gap-2 shadow-sm">
+            <i class="bi bi-plus-lg"></i> Nueva Tarea
+        </a>
+    </div>
+
+    <div class="row g-4">
+        {% for tarea in tareas %}
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm {{ 'border-success border-2' if tarea.state else 'border-0' }}">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5
+                            class="card-title fw-bold mb-0 text-truncate {{ 'text-decoration-line-through text-muted' if tarea.state }}">
+                            {{ tarea.title }}</h5>
+                        {% if tarea.category %}
+                        <span class="badge rounded-pill 
+                                {% if tarea.category == 'Urgente' %}bg-danger
+                                {% elif tarea.category == 'Trabajo' %}bg-primary
+                                {% elif tarea.category == 'Estudio' %}bg-info
+                                {% else %}bg-secondary{% endif %}">
+                            {{ tarea.category }}
+                        </span>
+                        {% endif %}
+                    </div>
+
+                    <p class="card-text text-muted mb-3 flex-grow-1" style="font-size: 0.95rem;">
+                        {{ tarea.description or 'Sin descripción' }}
+                    </p>
+
+                    {% if tarea.due_date %}
+                    <div class="mb-3 text-muted" style="font-size: 0.85rem;">
+                        <i class="bi bi-calendar-event me-1 text-primary"></i> Vence:
+                        <span class="fw-medium">{{ tarea.due_date.strftime('%d/%m/%Y') }}</span>
+                    </div>
+                    {% endif %}
+
+                    <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
+                        <a href="{{ url_for('tareas.update_estado', id=tarea.id) }}"
+                            class="btn btn-sm {{ 'btn-success' if tarea.state else 'btn-outline-secondary' }} d-flex align-items-center gap-1 rounded-pill px-3">
+                            <i class="bi {{ 'bi-check2-circle' if tarea.state else 'bi-circle' }}"></i>
+                            {{ 'Completada' if tarea.state else 'Pendiente' }}
+                        </a>
+                        <div class="btn-group">
+                            <a href="{{ url_for('tareas.update', id=tarea.id) }}"
+                                class="btn btn-sm btn-light text-primary" title="Editar">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a href="{{ url_for('tareas.delete', id=tarea.id) }}"
+                                class="btn btn-sm btn-light text-danger" title="Eliminar"
+                                onclick="return confirm('¿Estás seguro de que deseas eliminar esta tarea?');">
+                                <i class="bi bi-trash3"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12 text-center py-5"
+            style="background: rgba(255,255,255,0.5); border-radius: 16px; border: 2px dashed #d1d5db;">
+            <div class="mb-4 text-muted">
+                <i class="bi bi-inbox" style="font-size: 4rem;"></i>
+            </div>
+            <h4 class="fw-bold text-muted mb-3">No hay tareas creadas aún</h4>
+            <p class="text-muted mb-4">Comienza a organizarte añadiendo tu primera tarea a la lista.</p>
+            <a href="{{ url_for('tareas.create') }}" class="btn btn-primary px-4 py-2">
+                <i class="bi bi-plus-lg me-1"></i> Crear mi primera tarea
+            </a>
+        </div>
+        {% endfor %}
+    </div>
 </section>
 
 
