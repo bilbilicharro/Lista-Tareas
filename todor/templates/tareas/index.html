@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+<section class="container-fluid">
+    <nav class="navbar">
+        <h1>{% block title %}Lista Tareas{% endblock %}</h1>
+        <a href="{{ url_for('tareas.create') }}" class="btn btn-success">Nuevo</a>
+    </nav>
+    <table class="table">
+        <thead>
+            <tr>
+                <th class="col">Tareas</th>
+                <th class="col">Estado</th>
+                <th class="col" colspan="2">Opciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tarea in tareas %}
+            <tr>
+                <td>
+                    <h5>{{ tarea.title }}</h5>
+                    <p>{{ tarea.description }}</p>
+                </td>
+                <td>
+                    <a href="{{ url_for('tareas.update_estado', id=tarea.id) }}"
+                        class="btn btn-{{ 'success' if tarea.state else 'warning' }} btn-sm text-white">
+                        {{ 'Completado' if tarea.state else 'Incompleto' }}
+                    </a>
+                </td>
+                <td>
+                    <a href="{{ url_for('tareas.update', id=tarea.id) }}" class="btn btn-info btn-sm">Editar</a>
+                </td>
+                <td>
+                    <a href="{{ url_for('tareas.delete', id=tarea.id) }}" class="btn btn-danger btn-sm"
+                        onclick="return confirm('¿Estás seguro de que deseas eliminar esta tarea?');">Eliminar</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" class="text-center">No hay tareas creadas aún.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+
+{% endblock %}

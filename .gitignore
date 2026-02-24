@@ -1,0 +1,16 @@
+# Python
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Flask
+instance/
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
